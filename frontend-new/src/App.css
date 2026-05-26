@@ -1,0 +1,549 @@
+/* ==========================================================================
+   1. RESET & BASE LAYOUT (Full Screen Viewport Configuration)
+   ========================================================================== */
+html, 
+body, 
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f9 !important; /* Signature soft light-gray canvas backdrop */
+  color: #1e293b !important; /* Slate-800 text color */
+  overflow: hidden !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Base structural wrapper splitting screen into Sidebar + Workspace */
+.dashboard-container {
+  display: flex !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  box-sizing: border-box !important;
+  background-color: #f4f6f9 !important;
+}
+
+/* ==========================================================================
+   2. SIDEBAR NAVIGATION
+   ========================================================================== */
+.sidebar {
+  width: 260px !important;
+  min-width: 260px !important;
+  background-color: #ffffff !important;
+  border-right: 1px solid #e2e8f0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px 16px !important;
+  box-sizing: border-box !important;
+  height: 100vh !important;
+}
+
+.sidebar-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 0 8px 32px 8px !important;
+}
+
+.logo-img {
+  max-height: 40px !important;
+  object-fit: contain !important;
+}
+
+.sidebar-menu {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 24px !important;
+}
+
+.menu-group-title {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #94a3b8 !important; /* Muted slate gray label text */
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  margin: 0 0 8px 8px !important;
+}
+
+.menu-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.menu-item-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+  color: #64748b !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.menu-item-link:hover {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Active Highlight (Matching the selected menu node in the screenshot) */
+.menu-item-link.active {
+  background-color: #eff6ff !important; /* Soft clear blue block */
+  color: #2563eb !important;
+}
+
+/* ==========================================================================
+   3. MAIN WORKSPACE CONTENT
+   ========================================================================== */
+.main-content {
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 24px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  height: 100vh !important;
+}
+
+/* Top Navigation & Profile Bar */
+.top-navbar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 24px !important;
+  width: 100% !important;
+}
+
+.search-wrapper {
+  position: relative !important;
+  width: 340px !important;
+}
+
+.search-input {
+  width: 100% !important;
+  padding: 10px 16px 10px 16px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  color: #1e293b !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: border-color 0.2s !important;
+}
+
+.search-input:focus {
+  border-color: #cbd5e1 !important;
+}
+
+.search-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.profile-section {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.profile-info {
+  text-align: right !important;
+}
+
+.profile-name {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+.profile-role {
+  font-size: 12px !important;
+  color: #64748b !important;
+  margin: 2px 0 0 0 !important;
+}
+
+.profile-avatar {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background-color: #e2e8f0 !important;
+  object-fit: cover !important;
+}
+
+/* ==========================================================================
+   4. FLOATING CANVAS CARD (The Core CareZio Workspace Window)
+   ========================================================================== */
+.canvas-card {
+  flex: 1 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #f1f5f9 !important;
+  border-radius: 24px !important; /* Pronounced smooth rounding */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+  padding: 24px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.canvas-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 24px !important;
+}
+
+.canvas-title {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.5px !important;
+  margin: 0 !important;
+}
+
+/* Standard Utility Action Filter Buttons */
+.btn-filter {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s !important;
+}
+
+.btn-filter:hover {
+  background-color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   5. COMPONENT PRIMITIVES (Tables, Status Badges)
+   ========================================================================== */
+.data-table-container {
+  width: 100% !important;
+  overflow-x: auto !important;
+}
+
+.data-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  text-align: left !important;
+  font-size: 14px !important;
+}
+
+.data-table th {
+  padding: 12px 16px !important;
+  color: #64748b !important;
+  font-weight: 500 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.data-table td {
+  padding: 16px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  color: #334155 !important;
+}
+
+/* Soft-toned appointment status pills */
+.badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.badge-booked {
+  background-color: #fffbeb !important;
+  color: #b45309 !important;
+}
+
+.badge-arrived {
+  background-color: #f0fdf4 !important;
+  color: #15803d !important;
+}
+
+/* Clean Custom Scrollbar for the Content View Area */
+.canvas-card::-webkit-scrollbar {
+  width: 6px !important;
+}
+.canvas-card::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+.canvas-card::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 3px !important;
+}
+
+/* ==========================================================================
+   6. DASHBOARD SPECIFIC PAGE METRICS
+   ========================================================================== */
+.dashboard-page-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+.dashboard-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 20px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+
+.metric-stat-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important; /* Slightly tighter rounding inside main cards */
+  padding: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.metric-stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+  border-color: #cbd5e1 !important;
+}
+
+.metric-card-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #64748b !important; /* Muted typography label text */
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.metric-card-number {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  letter-spacing: -1px !important;
+  color: #0f172a !important;
+  margin: 4px 0 !important;
+}
+
+.metric-card-trend {
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+}
+
+.metric-card-trend.trend-positive {
+  color: #16a34a !important; /* Clean context green tint */
+}
+/* ==========================================================================
+   7. APPOINTMENTS PAGE ELEMENT RULES
+   ========================================================================== */
+.appointments-page-content {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+/* Primary Top Action Button styling matching the CareZio theme accent */
+.btn-add-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 18px !important;
+  background-color: #2563eb !important; /* CareZio Blue */
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.btn-add-action:hover {
+  background-color: #1d4ed8 !important;
+}
+
+/* Compact Table Row Action Buttons configuration */
+.action-pill-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  background-color: transparent !important;
+  transition: all 0.15s ease !important;
+}
+
+.btn-done {
+  color: #16a34a !important;
+  background-color: #f0fdf4 !important;
+}
+.btn-done:hover:not(:disabled) {
+  background-color: #dcfce7 !important;
+}
+
+.btn-skip {
+  color: #d97706 !important;
+  background-color: #fffbeb !important;
+}
+.btn-skip:hover:not(:disabled) {
+  background-color: #fef3c7 !important;
+}
+
+.btn-delete {
+  color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+  padding: 6px 8px !important;
+}
+.btn-delete:hover {
+  background-color: #fee2e2 !important;
+}
+
+.action-pill-btn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  background-color: #f1f5f9 !important;
+  color: #94a3b8 !important;
+}
+
+/* Complementary Yellow State indicator for "Pending" status metrics */
+.badge-pending {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+/* ==========================================================================
+   8. MODERN INTERACTION POPUP OVERLAY MODAL STYLING
+   ========================================================================== */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(15, 23, 42, 0.3) !important; /* Soft glass tint layer */
+  backdrop-filter: blur(4px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 9999 !important;
+}
+
+.modal-box {
+  background-color: #ffffff !important;
+  width: 540px !important;
+  max-width: 90% !important;
+  border-radius: 20px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+  padding: 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.modal-header {
+  margin-bottom: 20px !important;
+}
+
+.modal-header h3 {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+.modal-header p {
+  margin: 4px 0 0 0 !important;
+  font-size: 13px !important;
+  color: #64748b !important;
+}
+
+.modal-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+.input-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.input-group.full-width {
+  grid-column: span 2 !important;
+}
+
+.input-group label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+}
+
+.input-group input, 
+.input-group select {
+  padding: 10px 14px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  color: #1e293b !important;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+  border-color: #2563eb !important;
+}
+
+.modal-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  padding-top: 16px !important;
+}
+
+.btn-cancel {
+  padding: 10px 16px !important;
+  background-color: #f1f5f9 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+  cursor: pointer !important;
+}
+
+.btn-save {
+  padding: 10px 20px !important;
+  background-color: #2563eb !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  cursor: pointer !important;
+}
+
+.btn-save:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
