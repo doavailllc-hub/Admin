@@ -9,6 +9,8 @@ import Doctors from "./pages/Doctors";
 import Specialisations from "./pages/Specialisations";
 import Hospitals from "./pages/Hospitals";
 import Appointments from "./pages/Appointments";
+// ➕ IMPORTED: New administration credentials profile setup panel
+import UserCredentialsManager from "./pages/UserCredentialsManager";
 
 import "./App.css"; 
 
@@ -123,14 +125,20 @@ function App() {
               <Route 
                 path="/doctors" 
                 element={user.role === "admin" || user.role === "clinic" ? <Doctors /> : <Navigate to="/" />} 
-              />
+                />
               <Route 
                 path="/specialisations" 
                 element={user.role === "admin" ? <Specialisations /> : <Navigate to="/" />} 
-              />
+                />
               <Route 
                 path="/hospitals" 
                 element={user.role === "admin" ? <Hospitals /> : <Navigate to="/" />} 
+                />
+
+              {/* ➕ ADDED: Protected Admin Route for the Credentials Manager panel */}
+              <Route 
+                path="/credentials-manager" 
+                element={user.role === "admin" ? <UserCredentialsManager /> : <Navigate to="/" />} 
               />
 
               {/* Wildcard Route Interception */}

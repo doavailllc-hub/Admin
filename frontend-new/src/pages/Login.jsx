@@ -4,7 +4,7 @@ import axios from "axios";
 import { ShieldAlert, User, Building2, Lock, Mail } from "lucide-react";
 
 function Login({ onLoginSuccess }) {
-  const [role, setRole] = useState("admin"); // 'admin' | 'clinic' | 'doctor'
+  const [role, setRole] = useState("admin"); // Default fallback: 'admin' | 'clinic' | 'doctor'
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -17,18 +17,21 @@ function Login({ onLoginSuccess }) {
 
     try {
       const res = await axios.post("http://localhost:5000/api/auth/login", {
-        email: email.trim().toLowerCase(), // Sanitize input string casing
+        email: email.trim().toLowerCase(), 
         password,
-        role: role.toLowerCase(),          // Ensure uniform lowercase matching
+        role: role.toLowerCase(), // Normalizes roles to lowercase ('admin', 'doctor', 'clinic')
       });
 
-      // Save access privileges safely to localStorage
+      // Save access privileges cleanly to localStorage using clear system keys
       localStorage.setItem("carezio_token", res.data.token);
       localStorage.setItem("carezio_user", JSON.stringify(res.data.user));
 
-      // Bubble up state to parent App component
+      // Bubble state up to parent App wrapper component if present
       if (onLoginSuccess) {
         onLoginSuccess(res.data.user);
+      } else {
+        // Fallback standard redirection if App.jsx state isn't catching it
+        window.location.href = "/dashboard";
       }
     } catch (err) {
       setError(err.response?.data?.error || "Authentication gateway connection timed out.");
@@ -38,35 +41,35 @@ function Login({ onLoginSuccess }) {
   };
 
   return (
-    <div style={{ display: "flex", height: "100vh", width: "100vw", backgroundColor: "#f8fafc", alignItems: "center", justifyContent: "center", fontFamily: "inherit" }}>
+    <div style={{ display: "flex", height: "100vh", width: "100vw", backgroundColor: "#f8fafc", alignItems: "center", justifyContent: "center" }}>
       <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "24px", padding: "40px", width: "400px", boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05)" }}>
         
-        {/* Portal Header branding */}
+        {/* Portal Header Branding */}
         <div style={{ textAlign: "center", marginBottom: "32px" }}>
           <h2 style={{ fontSize: "26px", fontWeight: 800, color: "#0f172a", margin: 0 }}>CareZio Hub</h2>
           <p style={{ fontSize: "14px", color: "#64748b", marginTop: "6px" }}>Select systemic clearance level profile</p>
         </div>
 
-        {/* Professional Segmented Control Tab Switcher */}
+        {/* Segmented Control Tab Switcher */}
         <div style={{ display: "flex", background: "#f1f5f9", padding: "4px", borderRadius: "12px", marginBottom: "24px" }}>
           <button
             type="button"
             onClick={() => setRole("admin")}
-            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "10px 0", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer", transition: "all 0.2s", backgroundColor: role === "admin" ? "#ffffff" : "transparent", color: role === "admin" ? "#2563eb" : "#64748b", boxShadow: role === "admin" ? "0 2px 4px rgba(0,0,0,0.04)" : "none" }}
+            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "10px 0", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer", backgroundColor: role === "admin" ? "#ffffff" : "transparent", color: role === "admin" ? "#2563eb" : "#64748b" }}
           >
             <ShieldAlert size={15} /> Admin
           </button>
           <button
             type="button"
             onClick={() => setRole("clinic")}
-            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "10px 0", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer", transition: "all 0.2s", backgroundColor: role === "clinic" ? "#ffffff" : "transparent", color: role === "clinic" ? "#2563eb" : "#64748b", boxShadow: role === "clinic" ? "0 2px 4px rgba(0,0,0,0.04)" : "none" }}
+            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "10px 0", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer", backgroundColor: role === "clinic" ? "#ffffff" : "transparent", color: role === "clinic" ? "#2563eb" : "#64748b" }}
           >
             <Building2 size={15} /> Clinic
           </button>
           <button
             type="button"
             onClick={() => setRole("doctor")}
-            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "10px 0", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer", transition: "all 0.2s", backgroundColor: role === "doctor" ? "#ffffff" : "transparent", color: role === "doctor" ? "#2563eb" : "#64748b", boxShadow: role === "doctor" ? "0 2px 4px rgba(0,0,0,0.04)" : "none" }}
+            style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", padding: "10px 0", border: "none", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer", backgroundColor: role === "doctor" ? "#ffffff" : "transparent", color: role === "doctor" ? "#2563eb" : "#64748b" }}
           >
             <User size={15} /> Doctor
           </button>
@@ -80,7 +83,6 @@ function Login({ onLoginSuccess }) {
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           
-          {/* Identity input card setup */}
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <label style={{ fontSize: "12px", fontWeight: 600, color: "#475569" }}>System ID Email</label>
             <div style={{ position: "relative" }}>
@@ -91,12 +93,11 @@ function Login({ onLoginSuccess }) {
                 placeholder="name@carezio.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                style={{ width: "100%", padding: "11px 14px 11px 40px", boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: "10px", fontSize: "14px", outline: "none", color: "#1e293b" }}
+                style={{ width: "100%", padding: "11px 14px 11px 40px", boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: "10px", fontSize: "14px", outline: "none" }}
               />
             </div>
           </div>
 
-          {/* Secure validation element wrapper */}
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <label style={{ fontSize: "12px", fontWeight: 600, color: "#475569" }}>Access Token Password</label>
             <div style={{ position: "relative" }}>
@@ -107,7 +108,7 @@ function Login({ onLoginSuccess }) {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                style={{ width: "100%", padding: "11px 14px 11px 40px", boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: "10px", fontSize: "14px", outline: "none", color: "#1e293b" }}
+                style={{ width: "100%", padding: "11px 14px 11px 40px", boxSizing: "border-box", border: "1px solid #cbd5e1", borderRadius: "10px", fontSize: "14px", outline: "none" }}
               />
             </div>
           </div>
@@ -115,9 +116,9 @@ function Login({ onLoginSuccess }) {
           <button
             type="submit"
             disabled={loading}
-            style={{ width: "100%", padding: "12px", border: "none", borderRadius: "10px", background: "#2563eb", color: "#ffffff", fontSize: "14px", fontWeight: 600, cursor: loading ? "not-allowed" : "pointer", marginTop: "8px", transition: "background 0.2s" }}
+            style={{ width: "100%", padding: "12px", border: "none", borderRadius: "10px", background: "#2563eb", color: "#ffffff", fontSize: "14px", fontWeight: 600, cursor: loading ? "not-allowed" : "pointer", marginTop: "8px" }}
           >
-            {loading ? "Verifying Matrix Secure Handshake..." : `Sign In to ${role.charAt(0).toUpperCase() + role.slice(1)} Panel`}
+            {loading ? "Verifying Credentials..." : `Sign In to ${role.charAt(0).toUpperCase() + role.slice(1)} Panel`}
           </button>
 
         </form>
